@@ -6,6 +6,12 @@ const textColor = Color(0xFF04021D);
 const secondaryTextColor = Color(0xFF686777);
 const borderColor = Color(0xFFE2E3E4);
 
+final lightSystemBars = SystemUiOverlayStyle.dark.copyWith(
+  systemNavigationBarColor: Colors.transparent,
+  systemNavigationBarIconBrightness: Brightness.dark,
+  systemNavigationBarContrastEnforced: false,
+);
+
 final appTheme = ThemeData(
   fontFamily: 'Poppins',
   colorScheme: ColorScheme.fromSeed(
@@ -16,14 +22,14 @@ final appTheme = ThemeData(
   ),
   textTheme: const TextTheme(bodyMedium: TextStyle(letterSpacing: 0)),
   scaffoldBackgroundColor: Colors.white,
-  appBarTheme: const AppBarTheme(
+  appBarTheme: AppBarTheme(
     backgroundColor: Colors.white,
     surfaceTintColor: Colors.transparent,
     centerTitle: true,
     toolbarHeight: 51,
-    shape: Border(bottom: BorderSide(color: borderColor, width: 0.5)),
-    systemOverlayStyle: SystemUiOverlayStyle.dark,
-    titleTextStyle: TextStyle(
+    shape: const Border(bottom: BorderSide(color: borderColor, width: 0.5)),
+    systemOverlayStyle: lightSystemBars,
+    titleTextStyle: const TextStyle(
       fontFamily: 'Poppins',
       fontSize: 18,
       fontWeight: FontWeight.w600,
