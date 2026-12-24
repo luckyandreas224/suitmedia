@@ -65,7 +65,11 @@ class _FirstScreenState extends State<FirstScreen> {
   @override
   Widget build(BuildContext context) => Scaffold(
     body: AnnotatedRegion(
-      value: SystemUiOverlayStyle.dark,
+      value: SystemUiOverlayStyle.dark.copyWith(
+        systemNavigationBarColor: Colors.transparent,
+        systemNavigationBarIconBrightness: Brightness.dark,
+        systemNavigationBarContrastEnforced: false,
+      ),
       child: Container(
         constraints: const BoxConstraints.expand(),
         decoration: const BoxDecoration(
@@ -75,7 +79,8 @@ class _FirstScreenState extends State<FirstScreen> {
           ),
         ),
         child: SafeArea(
-          child: Center(
+          child: Align(
+            alignment: const Alignment(0, -0.13),
             child: SingleChildScrollView(
               padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 24),
               child: Column(
@@ -136,7 +141,11 @@ class _Field extends StatelessWidget {
       controller: controller,
       onChanged: onChanged,
       textInputAction: action,
-      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+      style: const TextStyle(
+        fontSize: 16,
+        fontWeight: FontWeight.w500,
+        letterSpacing: 0,
+      ),
       decoration: InputDecoration(
         hintText: label,
         hintStyle: const TextStyle(color: Color(0x5C686777)),
@@ -145,7 +154,7 @@ class _Field extends StatelessWidget {
         filled: true,
         fillColor: Colors.white,
         isDense: true,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         border: border,
         enabledBorder: border,
       ),
