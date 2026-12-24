@@ -14,6 +14,7 @@ final appTheme = ThemeData(
     surface: Colors.white,
     onSurface: textColor,
   ),
+  textTheme: const TextTheme(bodyMedium: TextStyle(letterSpacing: 0)),
   scaffoldBackgroundColor: Colors.white,
   appBarTheme: const AppBarTheme(
     backgroundColor: Colors.white,

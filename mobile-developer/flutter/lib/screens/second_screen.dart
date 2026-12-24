@@ -30,7 +30,8 @@ class SecondScreen extends StatelessWidget {
                 ),
               ),
               Expanded(
-                child: Center(
+                child: Align(
+                  alignment: const Alignment(0, -0.07),
                   child: Text(
                     session.selectedUser?.fullName ?? 'Selected User Name',
                     textAlign: TextAlign.center,
