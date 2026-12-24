@@ -36,3 +36,7 @@ app/src/main/java/com/luckyandreas/suitmedia/
 | Screen 1 | Screen 2 | Screen 3 |
 | --- | --- | --- |
 | <img src="docs/screen-1.png" width="240" alt="First screen with a name and a sentence filled in"> | <img src="docs/screen-2.png" width="240" alt="Second screen with a selected user"> | <img src="docs/screen-3.png" width="240" alt="Third screen with the user list"> |
+
+## reqres.in API response
+
+<img src="docs/reqres-dashboard.png" width="720" alt="reqres.in API Playground answering GET /api/users with status 200">
