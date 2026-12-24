@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'screens/first_screen.dart';
 import 'theme.dart';
 
 void main() => runApp(const SuitmediaApp());
@@ -12,6 +13,6 @@ class SuitmediaApp extends StatelessWidget {
     title: 'Suitmedia Test',
     debugShowCheckedModeBanner: false,
     theme: appTheme,
-    home: const Scaffold(),
+    home: const FirstScreen(),
   );
 }
