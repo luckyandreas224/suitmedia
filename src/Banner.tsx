@@ -19,7 +19,7 @@ export function Banner({ image, title, subtitle }: Props) {
   }, [])
 
   return (
-    <section className="relative mt-[74px] flex h-72 items-center justify-center overflow-hidden bg-neutral-800 text-center text-white [clip-path:polygon(0_0,100%_0,100%_66%,0_100%)] md:mt-[90px] md:h-96">
+    <section className="relative mt-[74px] flex h-72 items-center justify-center overflow-hidden bg-neutral-800 text-center text-white [clip-path:polygon(0_0,100%_0,100%_66%,0_100%)] md:mt-[100px] md:h-[376px]">
       <img
         ref={imageRef}
         src={image}

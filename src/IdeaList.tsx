@@ -10,7 +10,7 @@ import {
 } from './listParams.ts'
 import { Pagination } from './Pagination.tsx'
 
-const grid = 'mt-8 grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 lg:gap-8'
+const grid = 'mt-8 grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:mt-10 lg:grid-cols-4 lg:gap-y-10'
 
 export function IdeaList() {
   const [params, setParams] = useState(() => parseParams(location.search))
@@ -60,7 +60,7 @@ export function IdeaList() {
       ref={topRef}
       aria-label="Ideas"
       aria-busy={result === 'loading'}
-      className="mx-auto max-w-6xl scroll-mt-24 px-5 py-12"
+      className="mx-auto max-w-[1232px] scroll-mt-24 px-5 py-12"
     >
       <div className="flex flex-wrap items-center justify-between gap-4">
         <p role="status">
@@ -71,12 +71,14 @@ export function IdeaList() {
         <div className="flex flex-wrap gap-x-8 gap-y-3">
           <Select
             label="Show per page:"
+            width="w-34"
             value={params.size}
             options={sizes.map((size) => ({ value: size, label: `${size}` }))}
             onChange={(size) => change({ size: Number(size) })}
           />
           <Select
             label="Sort by:"
+            width="w-43"
             value={params.sort}
             options={sorts}
             onChange={(sort) => change({ sort })}
@@ -89,7 +91,7 @@ export function IdeaList() {
           {Array.from({ length: params.size }, (_, i) => (
             <div
               key={i}
-              className="h-72 animate-pulse rounded-lg bg-neutral-200 motion-reduce:animate-none"
+              className="h-72 rounded-lg bg-neutral-200"
             />
           ))}
         </div>
@@ -140,12 +142,13 @@ export function IdeaList() {
 
 type SelectProps = {
   label: string
+  width: string
   value: string | number
   options: { value: string | number; label: string }[]
   onChange: (value: string) => void
 }
 
-function Select({ label, value, options, onChange }: SelectProps) {
+function Select({ label, width, value, options, onChange }: SelectProps) {
   return (
     <label className="flex items-center gap-3">
       {label}
@@ -153,7 +156,7 @@ function Select({ label, value, options, onChange }: SelectProps) {
         <select
           value={value}
           onChange={(event) => onChange(event.target.value)}
-          className="w-32 cursor-pointer appearance-none rounded-full border border-neutral-400 bg-white py-2 pr-9 pl-5"
+          className={`${width} cursor-pointer appearance-none rounded-full border border-neutral-400 bg-white py-2 pr-9 pl-5`}
         >
           {options.map((option) => (
             <option key={option.value} value={option.value}>

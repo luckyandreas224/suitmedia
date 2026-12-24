@@ -24,7 +24,7 @@ export function Header({ menu, active }: Props) {
         scroll === 'down' && !open ? '-translate-y-full' : ''
       } ${scroll === 'top' ? 'bg-brand' : 'bg-brand/85 backdrop-blur-sm'}`}
     >
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between px-5 py-3 md:py-5">
+      <div className="mx-auto flex max-w-[1232px] flex-wrap items-center justify-between px-5 py-3 md:py-[25px]">
         <a href="/ideas">
           <img src="/logo.png" alt="Suitmedia" width="125" height="50" />
         </a>

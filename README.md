@@ -1,34 +1,47 @@
 # Suitmedia frontend test
 
-Ideas list page built with React, TypeScript, Vite and Tailwind CSS.
+Email: lucky.andreas@binus.ac.id
+
+## Question 1
+
+Buatlah sebuah halaman list sesuai design terlampir
+
+- Built with React, TypeScript, Vite and Tailwind CSS
+- Page, size and sort are stored in the URL, so they survive a refresh
 
 ## Run
 
-Needs Node 24 or newer. The API does not need a key.
+Needs Node 24 or newer.
 
 ```sh
 npm install
 npm run dev
 ```
 
-## Check
+## Structure
 
-```sh
-npm run lint
-npm test
-npm run build
+```
+src/
+  App.tsx          menu, active page and banner content
+  Header.tsx       fixed header, hides on scroll down
+  Banner.tsx       slanted banner with parallax
+  IdeaList.tsx     sort, show per page, loading, empty and error states
+  IdeaCard.tsx     thumbnail, date and title
+  Pagination.tsx   page buttons
+  listParams.ts    reads and writes page, size and sort in the URL
+  api.ts           request to /api/ideas
 ```
 
 ## Deploy
 
 Import the repository in Vercel with the default Vite settings. `vercel.json` proxies `/api` to
-`https://suitmedia-backend.suitdev.com`, the same way `vite.config.ts` does in development.
-Other hosts need the same rewrite.
+`https://suitmedia-backend.suitdev.com`, and `vite.config.ts` does the same in development.
 
-## Notes
+Thumbnail links from the API return 403, so `api.ts` loads the same files from
+`suitmedia.static-assets.id`.
 
-- Page, size and sort are stored in the URL, so they survive a refresh.
-- The banner image, title and subtitle are set in `src/App.tsx`. The slanted edge is CSS.
-- Thumbnail links from the API return 403, so `src/api.ts` loads the same files from
-  `suitmedia.static-assets.id`.
-- The brief only covers the Ideas page. The other menu items show a banner with their title.
+## Screenshots
+
+| Desktop | Mobile |
+| --- | --- |
+| <img src="docs/desktop.png" width="600" alt="Ideas page on desktop with four cards per row"> | <img src="docs/mobile.png" width="200" alt="Ideas page on a phone with one card per row"> |

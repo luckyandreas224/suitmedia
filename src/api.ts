@@ -1,13 +1,13 @@
 import type { ListParams } from './listParams.ts'
 
-type Image = { url: string }
+type Image = { url: string | null }
 
 export type Idea = {
   id: number
   title: string
-  published_at: string
-  small_image: Image[]
-  medium_image: Image[]
+  published_at: string | null
+  small_image?: Image[] | null
+  medium_image?: Image[] | null
 }
 
 export type IdeaPage = {
@@ -38,4 +38,4 @@ const blockedHost = '//assets.suitdev.com/'
 const publicHost = '//suitmedia.static-assets.id/'
 
 export const imageUrl = (image?: Image) =>
-  image?.url.replace(blockedHost, publicHost)
+  image?.url?.replace(blockedHost, publicHost)
