@@ -1,5 +1,6 @@
 import { Banner } from './Banner.tsx'
 import { Header } from './Header.tsx'
+import { IdeaList } from './IdeaList.tsx'
 
 const banner = {
   image: '/banner.webp',
@@ -19,7 +20,10 @@ export function App() {
       <Header menu={menu} active={page} />
       <main>
         {page === 'Ideas' ? (
-          <Banner {...banner} />
+          <>
+            <Banner {...banner} />
+            <IdeaList />
+          </>
         ) : (
           <Banner image={banner.image} title={page} />
         )}
