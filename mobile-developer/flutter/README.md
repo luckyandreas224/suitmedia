@@ -1,5 +1,7 @@
 # Suitmedia mobile test: Flutter
 
+Name: Lucky Andreas
+
 Email: lucky.andreas@binus.ac.id
 
 ## Question 1
