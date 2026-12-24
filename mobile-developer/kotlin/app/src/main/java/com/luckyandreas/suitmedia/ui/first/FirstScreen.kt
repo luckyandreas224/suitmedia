@@ -29,15 +29,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.error
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
@@ -71,7 +69,7 @@ fun FirstScreen(onNext: (name: String) -> Unit) {
                 .safeDrawingPadding()
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 32.dp, vertical = 24.dp),
-            verticalArrangement = Arrangement.Center,
+            verticalArrangement = Arrangement.spacedBy(0.dp, BiasAlignment.Vertical(-0.12f)),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Image(
@@ -83,7 +81,10 @@ fun FirstScreen(onNext: (name: String) -> Unit) {
             Field(
                 label = stringResource(R.string.name),
                 value = name,
-                onValueChange = { name = it },
+                onValueChange = {
+                    name = it
+                    nameMissing = false
+                },
                 error = stringResource(R.string.enter_name).takeIf { nameMissing },
                 imeAction = ImeAction.Next,
             )
@@ -91,11 +92,14 @@ fun FirstScreen(onNext: (name: String) -> Unit) {
             Field(
                 label = stringResource(R.string.palindrome),
                 value = sentence,
-                onValueChange = { sentence = it },
+                onValueChange = {
+                    sentence = it
+                    sentenceMissing = false
+                },
                 error = stringResource(R.string.enter_sentence).takeIf { sentenceMissing },
                 imeAction = ImeAction.Done,
             )
-            Spacer(Modifier.height(45.dp))
+            Spacer(Modifier.height(41.5.dp))
             PrimaryButton(
                 stringResource(R.string.check),
                 onClick = {
@@ -106,7 +110,7 @@ fun FirstScreen(onNext: (name: String) -> Unit) {
                     }
                 },
             )
-            Spacer(Modifier.height(15.dp))
+            Spacer(Modifier.height(8.dp))
             PrimaryButton(
                 stringResource(R.string.next),
                 onClick = {
@@ -152,12 +156,7 @@ private fun Field(
         BasicTextField(
             value = value,
             onValueChange = onValueChange,
-            modifier = Modifier
-                .fillMaxWidth()
-                .semantics {
-                    contentDescription = label
-                    if (error != null) error(error)
-                },
+            modifier = Modifier.fillMaxWidth(),
             textStyle = style,
             singleLine = true,
             keyboardOptions = KeyboardOptions(imeAction = imeAction),

@@ -8,6 +8,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import com.luckyandreas.suitmedia.R
 
 val PrimaryColor = Color(0xFF2B637B)
@@ -24,8 +25,8 @@ private val poppins = FontFamily(
 private val typography = Typography().run {
     copy(
         titleLarge = titleLarge.copy(fontFamily = poppins),
-        bodyLarge = bodyLarge.copy(fontFamily = poppins),
-        bodyMedium = bodyMedium.copy(fontFamily = poppins),
+        bodyLarge = bodyLarge.copy(fontFamily = poppins, letterSpacing = 0.sp),
+        bodyMedium = bodyMedium.copy(fontFamily = poppins, letterSpacing = 0.sp),
         labelLarge = labelLarge.copy(fontFamily = poppins),
     )
 }
