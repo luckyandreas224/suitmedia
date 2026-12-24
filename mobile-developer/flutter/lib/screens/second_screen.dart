@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../cubits/session_cubit.dart';
 import '../widgets/back_app_bar.dart';
+import 'third_screen.dart';
 
 class SecondScreen extends StatelessWidget {
   const SecondScreen({super.key});
@@ -43,7 +44,12 @@ class SecondScreen extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 child: FilledButton(
-                  onPressed: null,
+                  onPressed: () => Navigator.push(
+                    context,
+                    MaterialPageRoute<void>(
+                      builder: (_) => const ThirdScreen(),
+                    ),
+                  ),
                   child: const Text('Choose a User'),
                 ),
               ),
