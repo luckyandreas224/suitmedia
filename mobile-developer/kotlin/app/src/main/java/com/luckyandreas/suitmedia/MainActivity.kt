@@ -7,12 +7,13 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import com.luckyandreas.suitmedia.ui.SuitmediaTheme
+import com.luckyandreas.suitmedia.ui.first.FirstScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val lightBars = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
         enableEdgeToEdge(statusBarStyle = lightBars, navigationBarStyle = lightBars)
-        setContent { SuitmediaTheme {} }
+        setContent { SuitmediaTheme { FirstScreen(onNext = {}) } }
     }
 }
