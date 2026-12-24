@@ -14,10 +14,13 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.luckyandreas.suitmedia.data.UserRepository
 import com.luckyandreas.suitmedia.ui.SessionViewModel
 import com.luckyandreas.suitmedia.ui.SuitmediaTheme
 import com.luckyandreas.suitmedia.ui.first.FirstScreen
 import com.luckyandreas.suitmedia.ui.second.SecondScreen
+import com.luckyandreas.suitmedia.ui.third.ThirdScreen
+import com.luckyandreas.suitmedia.ui.third.UsersViewModel
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -46,7 +49,21 @@ private fun SuitmediaNavigation(sessionViewModel: SessionViewModel = viewModel()
             SecondScreen(
                 session = session,
                 onBack = dropUnlessResumed { navController.popBackStack() },
-                onChooseUser = {},
+                onChooseUser = dropUnlessResumed { navController.navigate("third") },
+            )
+        }
+        composable("third") {
+            val viewModel = viewModel { UsersViewModel(UserRepository()) }
+            val state by viewModel.state.collectAsStateWithLifecycle()
+            ThirdScreen(
+                state = state,
+                onBack = dropUnlessResumed { navController.popBackStack() },
+                onRefresh = viewModel::refresh,
+                onLoadMore = viewModel::loadMore,
+                onSelect = { user ->
+                    sessionViewModel.selectUser(user)
+                    navController.popBackStack("second", inclusive = false)
+                },
             )
         }
     }
