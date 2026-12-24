@@ -145,7 +145,7 @@ class _Field extends StatelessWidget {
         hintText: label,
         hintStyle: const TextStyle(color: Color(0x5C686777)),
         errorText: error,
-        errorStyle: const TextStyle(color: Colors.white, fontSize: 12),
+        errorStyle: const TextStyle(fontSize: 12),
         filled: true,
         fillColor: Colors.white,
         isDense: true,

@@ -15,6 +15,7 @@ val PrimaryColor = Color(0xFF2B637B)
 val TextColor = Color(0xFF04021D)
 val SecondaryTextColor = Color(0xFF686777)
 val BorderColor = Color(0xFFE2E3E4)
+val ErrorColor = Color(0xFFBA1A1A)
 
 private val poppins = FontFamily(
     Font(R.font.poppins_regular),

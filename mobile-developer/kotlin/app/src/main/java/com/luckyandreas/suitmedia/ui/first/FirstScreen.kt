@@ -1,5 +1,6 @@
 package com.luckyandreas.suitmedia.ui.first
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -43,6 +44,7 @@ import androidx.compose.ui.unit.sp
 import com.luckyandreas.suitmedia.R
 import com.luckyandreas.suitmedia.isPalindrome
 import com.luckyandreas.suitmedia.ui.BorderColor
+import com.luckyandreas.suitmedia.ui.ErrorColor
 import com.luckyandreas.suitmedia.ui.PrimaryButton
 import com.luckyandreas.suitmedia.ui.SecondaryTextColor
 import com.luckyandreas.suitmedia.ui.TextColor
@@ -147,6 +149,7 @@ private fun Field(
     imeAction: ImeAction,
 ) {
     val shape = RoundedCornerShape(12.dp)
+    val border = if (error == null) BorderStroke(0.5.dp, BorderColor) else BorderStroke(1.dp, ErrorColor)
     val style = LocalTextStyle.current.copy(
         fontSize = 16.sp,
         fontWeight = FontWeight.Medium,
@@ -165,7 +168,7 @@ private fun Field(
                     Modifier
                         .heightIn(min = 40.dp)
                         .background(Color.White, shape)
-                        .border(0.5.dp, BorderColor, shape)
+                        .border(border, shape)
                         .padding(horizontal = 20.dp, vertical = 8.dp),
                     contentAlignment = Alignment.CenterStart,
                 ) {
@@ -180,7 +183,7 @@ private fun Field(
             Text(
                 error,
                 modifier = Modifier.padding(start = 20.dp, top = 4.dp),
-                color = Color.White,
+                color = ErrorColor,
                 fontSize = 12.sp,
             )
         }
