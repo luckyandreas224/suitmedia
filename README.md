@@ -1,5 +1,7 @@
 # Suitmedia frontend test
 
+Name: Lucky Andreas
+
 Email: lucky.andreas@binus.ac.id
 
 ## Question 1
