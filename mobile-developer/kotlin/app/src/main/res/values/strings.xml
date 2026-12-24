@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Suitmedia Kotlin</string>
+    <string name="back">Back</string>
+    <string name="ok">OK</string>
+    <string name="try_again">Try again</string>
+
+    <string name="name">Name</string>
+    <string name="palindrome">Palindrome</string>
+    <string name="check">CHECK</string>
+    <string name="next">NEXT</string>
+    <string name="is_palindrome">isPalindrome</string>
+    <string name="not_palindrome">not palindrome</string>
+    <string name="enter_name">Enter your name</string>
+    <string name="enter_sentence">Enter a sentence</string>
+
+    <string name="second_screen">Second Screen</string>
+    <string name="welcome">Welcome</string>
+    <string name="selected_user_name">Selected User Name</string>
+    <string name="choose_user">Choose a User</string>
+
+    <string name="third_screen">Third Screen</string>
+    <string name="no_users">No users found</string>
+    <string name="load_failed">Could not load users</string>
+    <string name="load_more_failed">Could not load more users</string>
+    <string name="refresh_failed">Could not refresh users</string>
+</resources>
