@@ -1,8 +1,11 @@
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../cubits/session_cubit.dart';
 import '../palindrome.dart';
 import '../theme.dart';
+import 'second_screen.dart';
 
 class FirstScreen extends StatefulWidget {
   const FirstScreen({super.key});
@@ -50,6 +53,13 @@ class _FirstScreenState extends State<FirstScreen> {
   void _next() {
     final name = _name.text.trim();
     setState(() => _nameError = name.isEmpty ? 'Enter your name' : null);
+    if (name.isEmpty) return;
+    FocusScope.of(context).unfocus();
+    context.read<SessionCubit>().start(name);
+    Navigator.push(
+      context,
+      MaterialPageRoute<void>(builder: (_) => const SecondScreen()),
+    );
   }
 
   @override
