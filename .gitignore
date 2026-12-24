@@ -1,0 +1,15 @@
+/frontend-developer/
+.idea/
+*.iml
+.DS_Store
+.env
+.env.*
+!.env.example
+local.properties
+*.jks
+*.keystore
+key.properties
+build/
+.gradle/
+.kotlin/
+node_modules/
