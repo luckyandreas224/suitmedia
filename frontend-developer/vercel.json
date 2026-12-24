@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://suitmedia-backend.suitdev.com/api/:path*"
+    },
+    {
+      "source": "/(work|about|services|ideas|careers|contact)",
+      "destination": "/index.html"
+    }
+  ]
+}
