@@ -1,3 +1,11 @@
+import { Header } from './Header.tsx'
+
+const menu = ['Work', 'About', 'Services', 'Ideas', 'Careers', 'Contact']
+
 export function App() {
-  return <h1>Ideas</h1>
+  const page =
+    menu.find((item) => `/${item.toLowerCase()}` === location.pathname) ??
+    'Ideas'
+
+  return <Header menu={menu} active={page} />
 }
