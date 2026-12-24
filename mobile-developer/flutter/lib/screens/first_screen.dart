@@ -87,6 +87,7 @@ class _FirstScreenState extends State<FirstScreen> {
                     controller: _name,
                     error: _nameError,
                     action: TextInputAction.next,
+                    onChanged: (_) => setState(() => _nameError = null),
                   ),
                   const SizedBox(height: 22),
                   _Field(
@@ -94,6 +95,7 @@ class _FirstScreenState extends State<FirstScreen> {
                     controller: _sentence,
                     error: _sentenceError,
                     action: TextInputAction.done,
+                    onChanged: (_) => setState(() => _sentenceError = null),
                   ),
                   const SizedBox(height: 45),
                   FilledButton(onPressed: _check, child: const Text('CHECK')),
@@ -115,12 +117,14 @@ class _Field extends StatelessWidget {
     required this.controller,
     required this.error,
     required this.action,
+    required this.onChanged,
   });
 
   final String label;
   final TextEditingController controller;
   final String? error;
   final TextInputAction action;
+  final ValueChanged<String> onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -130,6 +134,7 @@ class _Field extends StatelessWidget {
     );
     return TextField(
       controller: controller,
+      onChanged: onChanged,
       textInputAction: action,
       style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
       decoration: InputDecoration(
