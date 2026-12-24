@@ -8,7 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -30,12 +30,13 @@ fun SecondScreen(session: Session, onBack: () -> Unit, onChooseUser: () -> Unit)
             Modifier
                 .fillMaxSize()
                 .padding(insets)
-                .padding(start = 20.dp, top = 22.dp, end = 20.dp, bottom = 32.dp),
+                .padding(start = 20.dp, top = 22.dp, end = 20.dp, bottom = 28.5.dp),
         ) {
-            Text(stringResource(R.string.welcome), fontSize = 12.sp)
+            Text(stringResource(R.string.welcome), fontSize = 12.sp, lineHeight = 18.sp)
             Text(
                 session.name,
                 fontSize = 18.sp,
+                lineHeight = 27.sp,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
@@ -44,7 +45,7 @@ fun SecondScreen(session: Session, onBack: () -> Unit, onChooseUser: () -> Unit)
                 Modifier
                     .weight(1f)
                     .fillMaxWidth(),
-                contentAlignment = Alignment.Center,
+                contentAlignment = BiasAlignment(0f, -0.07f),
             ) {
                 Text(
                     session.selectedUser?.fullName ?: stringResource(R.string.selected_user_name),

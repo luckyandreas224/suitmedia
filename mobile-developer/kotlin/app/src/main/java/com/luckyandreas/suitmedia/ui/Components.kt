@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.CenterAlignedTopAppBar
@@ -29,7 +30,7 @@ fun BackTopBar(title: String, onBack: () -> Unit) {
         CenterAlignedTopAppBar(
             title = { Text(title, fontSize = 18.sp, fontWeight = FontWeight.SemiBold) },
             navigationIcon = {
-                IconButton(onClick = onBack) {
+                IconButton(onClick = onBack, modifier = Modifier.padding(start = 4.dp)) {
                     Icon(
                         painterResource(R.drawable.ic_back),
                         contentDescription = stringResource(R.string.back),
